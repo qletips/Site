@@ -7,26 +7,13 @@ import type {
 } from '../types';
 
 export const IMAGES = {
-  heroWoodfiredTable:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA7h0AjdERNpwGxuJSKtTY8gKmhrwSIdtWAP67hwg5g1ng66xdY0FxLGmd0BiYlAb-Sr5QPiX5nRsJSjmXgtHCiSsrWtqDy1MAGjKtOkQP0XuoGwiD3IzPG2oKuNoIAm8PvV0NOLiAZ6dX33SnZ-FobTK9QPKH80akeqi97Ld6AqCKzyyIlonhNSh8zO501cFkWA3x9VYmWH8VRa7Odv4aI5X_qSt0NATbFh85K5QnzD-b-WBNEqbZ6_d9K1jB9QA',
-  chefHearthSourcing:
-    'https://lh3.googleusercontent.com/aida/ALJJyrALVy3cjjwCNHQ3CE5ydsfjOa96dk8yU6Qsc-8diV30HdgCS5zh2mIdC2g9BMJqpNUYFiYdD8aAnOV06F4_s0NE7VNRRuV_i9q8bOU9CNpqxH0knFUehkMrH4-R8Wqt_BMH1zHpoBP63GzD0Lwe3EjG62_0b2MeAgZbo2AwZEcAmsA-rFXSkaJm5pzVFC7OCDcXQky5thD8oDm0qALozIgsk8vMbXBWiRwnC7SAn-FRHrat7dceXnzaEagfDEFtIA',
-  dishCoteBoeuf:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCI3QtNSSKOgbbwElWvrkFQJM1ACvPvAAD-fLG8iRJxGQJl3diFn3oWfllRj0xqpAKVk90SJHsqCG2hIQpuDob8MSHSdbycln9Ek0Aj6YF5axHckwcxVf4iEzDW9X88qsHdSwiwzi3jD4EiVZ9M07AUWvZjtleKWVjXUYvWrNfSPtVLKlDQWYOJwJnSSmFJXVVe9vOnn2kIcZDO-LW0Co3aGSPhKqjEVBCkYX-tLik-a6J4yWWwPjDGZv0',
-  dishTurbotBraise:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDz0pyXFfbXRVHK-Tl0qxLzm66l247JRYaRzk-GTO36vtwOaYLSZOUd7Jm1cNleJma1IY5YfzENTIsC91Xo5U5la8Y3KNpmfiWDDHt2e26p1zlTUrRFiJMdSRtozLcwWywYbLYaQiy5QhGjqHnKcfbk3b0elKa3qci2-UGMr5RAPq5kGcK00EkpSp4f4IBnueiS256D2rDx-DWF4BIqrKg4xifnqSfNUy3V-X-f-kJLFuXHhbSS69gAzoAoPS4',
-  dishPoireFumee:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCW_yM_6qU0016gn8czU7qrFv5AjujuPmSr4HcONLC0AzRqj8EXg2y61bKbAXjD_1WJwxEfK4yAQjo5iffLKVCF-_tWhF_ig3643T8KB2s9JccXsS2ttInT0Oi5WetFE6YuyScx1LL2DBGp25NDgB3eNOAvXleXm7uGoF8oHUob03bhITr9HlMkqfjxS2C6ey1f349tXVmIv-Y5bPnPgLMXp3dhnxHtxbn7i7H3pkyZwha8gPx8X5GZKpAt',
-  chefOpenFlamesHero:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD4uwegFZyHFvteqjaQv8X6KqFBmSiNYNnPEMVxodGXW3gKvs30lPQiEc5L8epG8xDmEdRUeFoGpAkYzOUjwfiVZs1UJk0esFSlHBQJf5J4X61hjyM9QI_8UsNqZiHUntDua-8eCGEJ1vdZyPQW0Es2AXxxuz6nGnSXvmV0nxavINpd4HZTpcnusbjxJNMZjVam69SeB9_EuHoqFUVBIcu3m_i04DUJul_VRCF6lb2BFhds7WYzWPcMxrzCmzU6ONQ',
-  producerMaraicher:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCMBGhkrGiUyGrlitVKtXrcfj4LTG2SjqWc9du6sQZbgwCVEpIV2cadh1GEAwTEKf1baqCSGK_pv-0472lMlM_pWUkSlv6xVKh7JD0tKQ2zTS3rTf81XG2fKUmoZLd2g_WJn6VTfQtmibHScnJMhGnFpSnnq25bEwqAmDPb164xDgkBWv6zoe_HlvNeozhBYP1KRNc2TMtPisGb0FZIkL9jtf3BHF1H-TZkZWweoVWWhywtHI4plGina3WDyQ',
-  producerPecheur:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBLJjEmNHX7oJCh4DYHDNqWYbeQv4OfUyyJKlIHybrUHOwjRtZXwaHAkYEmC-GpQAQsMguNaAnStmMjbXfxHgwX1_oz-qjv8g7hbcXMn3WiY5vk3fPnkcP5tOwxhOfDd870iWqkR2NcyjqfU89V1Fpa7kh0TbxDUUe5IfwpeZNxlVeTTYEtMR1rl_cZ5qNIJLZXCc9yjqJQTP_AnBpp1q18vZDtPPwaQ08c1RnaJ8avkLnh8B8jUOTztg8',
-  producerBoulanger:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBf7PSn7sZpaY1vsOcIU4buMEHk_SacDRUeZLrS5dJXb-qMd2ZoumVFTs-_WVO3d7tTZ1puCH333xt7fBm9PDv_GhtSPH2r1Hfi5kpobe2JKRO6mQiHiBAj8juEvv0OtsXuuzPP_TCD5yN6zXVU6ctW4sJn6pbnqxp3XSOs7AKx-9s4t4rH2Zi6Lp0_kh2VnO09pCb_DQ2p7QulykFbiM2DGvc-owo1W3ODh3VuURiwnoBM1DXQPcJg5SzjvQ',
-  diningRoomCandlelight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCDEsTN-gDJ-FydlIPFStRZchXKMblSdwZIHWw5HttuYUwvw6-646x79kVuigs1FK2xDNwX2QurfE2XPl5W8on6bw_I_oo53BU2yf_v-28NSfzFiDXV2r3y3G_zgfu3JONnR8ijUCOK64eJ86WieRJHXxQWy8iZUFuByKhJDaFg_v2d8s-gFQnjsjkolXeOdG_suLFmopW2y2dZMejXCNMWe7TqnBUS52w9jMEVvQIcnwIpGFGpUDzg52LPfpbsnusAhQ',
+  heroWoodfiredTable: '/src/assets/images/hero_woodfired_table_1798572741366.jpg',
+  chefHearthSourcing: '/src/assets/images/chef_hearth_sourcing_1798572742121.jpg',
+  dishCoteBoeuf: '/src/assets/images/dish_cote_boeuf_1798572742766.jpg',
+  dishTurbotBraise: '/src/assets/images/dish_turbot_braise_1798572742294.jpg',
+  dishPoireFumee: '/src/assets/images/dish_poire_fumee_1798572743053.jpg',
+  chefOpenFlamesHero: '/src/assets/images/chef_hearth_sourcing_1798572742121.jpg',
+  diningRoomCandlelight: '/src/assets/images/dining_room_candlelight_1798572743714.jpg',
 } as const;
 
 export const DIETARY_FILTERS: DietaryTag[] = ['Végétarien', 'Sans gluten'];
@@ -325,33 +312,33 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
 export const PRODUCERS: Producer[] = [
   {
     id: 'roches-blanches',
+    kind: 'maraicher',
     role: 'Maraîcher',
-    location: '28 km',
+    location: '28 km · Coteaux du Lyonnais',
     name: 'Ferme des Roches Blanches',
+    specialty: 'Racines anciennes, courges et herbes aromatiques',
     description:
       'Lucie et Thomas Mercier cultivent en agroforesterie plus de quarante variétés anciennes de racines, courges et herbes aromatiques sur les coteaux du Lyonnais.',
-    image: IMAGES.producerMaraicher,
-    alt: 'Maraîcher biologique portant une caisse de légumes fraîchement récoltés',
   },
   {
     id: 'armement-lecume',
+    kind: 'pecheur',
     role: 'Pêcheur',
-    location: 'Pêche à la ligne',
+    location: 'Pêche à la ligne · Bretagne',
     name: "Armement L'Écume",
+    specialty: 'Turbots, bars sauvages et Saint-Jacques de plongée',
     description:
       "À bord de son ligneur, Yannick Le Goff pratique une pêche sélective à l'hameçon et expédie chaque matin turbots, bars sauvages et Saint-Jacques de plongée.",
-    image: IMAGES.producerPecheur,
-    alt: "Pêcheur artisanal débarquant des poissons de ligne sur glace à l'aube",
   },
   {
     id: 'levain-vif',
+    kind: 'boulanger',
     role: 'Boulanger',
-    location: '4 km',
+    location: '4 km · Lyon',
     name: 'Fournil du Levain Vif',
+    specialty: 'Tourtes de seigle et pains de campagne au bois de hêtre',
     description:
       'Antoine et Claire Vasseur pétrissent des farines paysannes moulues sur pierre et cuisent au bois de hêtre nos tourtes de seigle et pains de campagne au levain naturel.',
-    image: IMAGES.producerBoulanger,
-    alt: "Boulanger artisanal sortant des pains au levain d'un four à bois",
   },
 ];
 

@@ -48,20 +48,20 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer id="contact" className="bg-surface border-t border-border-subtle py-section-lg">
-      <div className="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+    <footer id="contact" className="bg-surface border-t border-border-subtle py-14 sm:py-20">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 flex flex-col gap-10 sm:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
           {/* Brand & Address */}
-          <div className="md:col-span-4 flex flex-col gap-gutter-md">
+          <div className="md:col-span-4 flex flex-col gap-4">
             <h2 className="font-headline text-headline-sm text-on-surface">
               {RESTAURANT_INFO.name}
             </h2>
-            <address className="not-italic font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+            <address className="not-italic font-body text-body-sm text-on-surface-variant flex flex-col gap-1.5">
               <span>{RESTAURANT_INFO.addressLine1}</span>
               <span>{RESTAURANT_INFO.addressLine2}</span>
               <a
                 href={RESTAURANT_INFO.phoneHref}
-                className="hover:text-terracotta transition-colors duration-300 mt-gutter-xs w-fit tabular-nums"
+                className="hover:text-terracotta transition-colors duration-300 mt-1.5 w-fit tabular-nums"
               >
                 {RESTAURANT_INFO.phoneDisplay}
               </a>
@@ -75,34 +75,34 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Opening Hours */}
-          <div className="md:col-span-3 flex flex-col gap-gutter-md">
+          <div className="md:col-span-3 flex flex-col gap-4">
             <h3 className="font-label text-label-lg text-on-surface">
               Horaires d&apos;ouverture
             </h3>
-            <dl className="font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
-              <div className="flex flex-col">
+            <dl className="font-body text-body-sm text-on-surface-variant flex flex-col gap-3">
+              <div className="flex flex-col gap-0.5">
                 <dt className="text-on-surface font-medium">{RESTAURANT_INFO.hoursWeek}</dt>
                 <dd className="tabular-nums">{RESTAURANT_INFO.hoursWeekDetail}</dd>
               </div>
-              <div className="flex flex-col mt-gutter-xs">
+              <div className="flex flex-col gap-0.5">
                 <dt className="text-on-surface font-medium">{RESTAURANT_INFO.hoursSunday}</dt>
                 <dd className="tabular-nums">{RESTAURANT_INFO.hoursSundayDetail}</dd>
               </div>
-              <div className="flex flex-col mt-gutter-xs">
+              <div className="flex flex-col">
                 <dt className="text-on-surface-variant">{RESTAURANT_INFO.hoursClosed}</dt>
               </div>
             </dl>
           </div>
 
           {/* Newsletter Signup */}
-          <div className="md:col-span-5 flex flex-col gap-gutter-md">
+          <div className="md:col-span-5 flex flex-col gap-4">
             <h3 className="font-label text-label-lg text-on-surface">Lettre de la maison</h3>
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-sm">
-              <label className="flex flex-col gap-gutter-xs">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+              <label className="flex flex-col gap-2">
                 <span className="font-label text-label-sm text-on-surface-variant">
                   Adresse e-mail
                 </span>
-                <div className="flex flex-col sm:flex-row gap-gutter-sm">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     id="newsletter-email"
                     type="email"
@@ -113,11 +113,11 @@ export function Footer({ onNavigate }: FooterProps) {
                     }}
                     placeholder="vous@exemple.fr"
                     aria-describedby="newsletter-hint"
-                    className="flex-1 bg-card border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 transition-colors duration-300"
+                    className="flex-1 min-h-[44px] bg-card border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 transition-colors duration-300"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark shrink-0 whitespace-nowrap"
+                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-6 py-2.5 rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark shrink-0 whitespace-nowrap"
                   >
                     S&apos;inscrire
                   </button>
@@ -136,9 +136,9 @@ export function Footer({ onNavigate }: FooterProps) {
               {feedback && (
                 <p
                   role="status"
-                  className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-olive font-medium"
+                  className="inline-flex items-start gap-2 font-body text-body-sm text-dark-olive font-medium"
                 >
-                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{feedback}</span>
                 </p>
               )}
@@ -147,14 +147,14 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Bottom Bar: Copyright & Social Icons */}
-        <div className="pt-gutter-lg border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div className="pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p className="font-body text-body-sm text-on-surface-variant">
             © 2026 Terroir &amp; Braise. Tous droits réservés.
           </p>
 
-          <div className="flex items-center gap-gutter-md">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             {socialNotice && (
-              <span role="status" className="font-body text-body-sm text-secondary">
+              <span role="status" className="font-body text-body-sm text-secondary w-full sm:w-auto text-center">
                 {socialNotice}
               </span>
             )}
@@ -162,7 +162,7 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               aria-label="Instagram"
               onClick={() => handleSocialClick('@terroiretbraise sur Instagram')}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
             >
               <Instagram className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -170,7 +170,7 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               aria-label="Facebook"
               onClick={() => handleSocialClick('Terroir & Braise sur Facebook')}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
             >
               <Facebook className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -178,7 +178,7 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               aria-label="Plan d'accès"
               onClick={() => onNavigate('reserver')}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border-subtle text-on-surface hover:border-terracotta hover:text-terracotta transition-all duration-300"
             >
               <MapPin className="w-4 h-4" aria-hidden="true" />
             </button>

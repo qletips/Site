@@ -194,10 +194,10 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
   };
 
   return (
-    <main className="flex-1 py-section-sm md:py-section-lg bg-surface">
-      <div className="max-w-[1280px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+    <main className="flex-1 py-10 sm:py-16 lg:py-20 bg-surface">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
         {/* Left Column: Atmospheric Photo & Practical Info */}
-        <aside className="lg:col-span-5 flex flex-col gap-gutter-xl">
+        <aside className="lg:col-span-5 flex flex-col gap-7 sm:gap-8">
           <div className="aspect-[4/3] w-full overflow-hidden rounded-md bg-surface-container border border-border-subtle">
             <ImageWithFallback
               src={IMAGES.diningRoomCandlelight}
@@ -206,8 +206,8 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
             />
           </div>
 
-          <div className="flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
               <span className="font-label text-label-sm text-terracotta">
                 18 Rue des Forges · Lyon
               </span>
@@ -220,10 +220,10 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
               </p>
             </div>
 
-            <div className="pt-gutter-lg border-t border-border-subtle flex flex-col gap-gutter-md">
-              <div className="flex items-start gap-gutter-md">
+            <div className="pt-6 border-t border-border-subtle flex flex-col gap-5">
+              <div className="flex items-start gap-3.5">
                 <Clock className="w-5 h-5 text-terracotta mt-0.5 shrink-0" aria-hidden="true" />
-                <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-col gap-1">
                   <h2 className="font-label text-label-lg text-on-surface">
                     Horaires d&apos;ouverture
                   </h2>
@@ -236,9 +236,9 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </div>
               </div>
 
-              <div className="flex items-start gap-gutter-md">
+              <div className="flex items-start gap-3.5">
                 <Phone className="w-5 h-5 text-terracotta mt-0.5 shrink-0" aria-hidden="true" />
-                <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-col gap-1">
                   <h2 className="font-label text-label-lg text-on-surface">Téléphone</h2>
                   <a
                     href={RESTAURANT_INFO.phoneHref}
@@ -249,9 +249,9 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </div>
               </div>
 
-              <div className="bg-surface-container-low border border-border-subtle rounded-sm p-gutter-md flex items-start gap-gutter-md">
+              <div className="bg-surface-container-low border border-border-subtle rounded-sm p-5 flex items-start gap-3.5">
                 <Wine className="w-5 h-5 text-dark-olive mt-0.5 shrink-0" aria-hidden="true" />
-                <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-col gap-1">
                   <h2 className="font-label text-label-lg text-on-surface">
                     Salon privé &amp; grandes tables
                   </h2>
@@ -268,19 +268,19 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
         {/* Right Column: Interactive White Booking Card / Saved Confirmation */}
         <section aria-label="Formulaire de réservation" className="lg:col-span-7">
           {confirmedReservation ? (
-            <div className="bg-card border border-border-subtle rounded-md p-gutter-xl md:p-section-sm flex flex-col gap-gutter-lg animate-page-enter">
-              <div className="flex items-start gap-gutter-md">
+            <div className="bg-card border border-border-subtle rounded-md p-6 sm:p-8 md:p-12 flex flex-col gap-6 sm:gap-7 animate-page-enter">
+              <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-olive-soft flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-6 h-6 text-dark-olive" aria-hidden="true" />
                 </div>
-                <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-col gap-1.5 min-w-0">
                   <span className="font-label text-label-sm text-dark-olive">
                     Réservation confirmée
                   </span>
-                  <h2 className="font-headline text-headline-md text-on-surface">
+                  <h2 className="font-headline text-headline-sm sm:text-headline-md text-on-surface">
                     Votre table est retenue, {confirmedReservation.name}
                   </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
+                  <p className="font-body text-body-sm text-on-surface-variant break-words">
                     Un récapitulatif vient d&apos;être envoyé à{' '}
                     <span className="font-medium text-on-surface">
                       {confirmedReservation.email}
@@ -290,8 +290,8 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </div>
               </div>
 
-              <dl className="border-y border-border-subtle py-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
-                <div className="flex items-start gap-gutter-sm">
+              <dl className="border-y border-border-subtle py-6 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                <div className="flex items-start gap-3">
                   <Hash className="w-4 h-4 text-terracotta mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <dt className="font-label text-label-sm text-on-surface-variant">
@@ -303,7 +303,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                   </div>
                 </div>
 
-                <div className="flex items-start gap-gutter-sm">
+                <div className="flex items-start gap-3">
                   <Users className="w-4 h-4 text-terracotta mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <dt className="font-label text-label-sm text-on-surface-variant">Convives</dt>
@@ -314,7 +314,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                   </div>
                 </div>
 
-                <div className="flex items-start gap-gutter-sm">
+                <div className="flex items-start gap-3">
                   <Calendar className="w-4 h-4 text-terracotta mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <dt className="font-label text-label-sm text-on-surface-variant">Date</dt>
@@ -324,7 +324,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                   </div>
                 </div>
 
-                <div className="flex items-start gap-gutter-sm">
+                <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-terracotta mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <dt className="font-label text-label-sm text-on-surface-variant">Horaire</dt>
@@ -335,22 +335,22 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </div>
 
                 {confirmedReservation.notes && (
-                  <div className="sm:col-span-2 pt-gutter-xs">
+                  <div className="sm:col-span-2 pt-1">
                     <dt className="font-label text-label-sm text-on-surface-variant">
                       Demandes particulières
                     </dt>
-                    <dd className="font-body text-body-sm text-on-surface mt-0.5">
+                    <dd className="font-body text-body-sm text-on-surface mt-1">
                       {confirmedReservation.notes}
                     </dd>
                   </div>
                 )}
               </dl>
 
-              <div className="flex flex-col sm:flex-row gap-gutter-sm">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={handleEdit}
-                  className="flex-1 inline-flex items-center justify-center gap-gutter-xs border border-border-subtle hover:border-terracotta text-on-surface font-label text-label-lg px-gutter-lg py-gutter-md rounded-sm transition-all duration-300"
+                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 border border-border-subtle hover:border-terracotta text-on-surface font-label text-label-lg px-6 py-3 rounded-sm transition-all duration-300"
                 >
                   <Pencil className="w-4 h-4" aria-hidden="true" />
                   <span>Modifier la réservation</span>
@@ -358,7 +358,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 <button
                   type="button"
                   onClick={() => onNavigate('home')}
-                  className="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded-sm transition-all duration-300"
+                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-6 py-3 rounded-sm transition-all duration-300"
                 >
                   <Home className="w-4 h-4" aria-hidden="true" />
                   <span>Retour à l&apos;accueil</span>
@@ -366,15 +366,15 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
               </div>
             </div>
           ) : (
-            <div className="bg-card border border-border-subtle rounded-md p-gutter-xl md:p-section-sm">
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-xl">
+            <div className="bg-card border border-border-subtle rounded-md p-5 sm:p-8 md:p-12">
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7 sm:gap-8">
                 {/* Step 1: Party Size Selector */}
-                <fieldset className="flex flex-col gap-gutter-sm">
-                  <legend className="font-label text-label-lg text-on-surface mb-gutter-xs">
+                <fieldset className="flex flex-col gap-3">
+                  <legend className="font-label text-label-lg text-on-surface mb-1">
                     1. Nombre de convives
                   </legend>
                   <div
-                    className="flex flex-wrap items-center gap-gutter-sm"
+                    className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-2.5"
                     role="radiogroup"
                     aria-label="Nombre de convives"
                   >
@@ -386,9 +386,9 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                           type="button"
                           aria-pressed={active}
                           onClick={() => setSelectedParty(size)}
-                          className={`h-10 ${
-                            size === '8+' ? 'min-w-[52px]' : 'min-w-[44px]'
-                          } px-gutter-md rounded-full border font-label text-label-lg tabular-nums transition-all duration-300 ${
+                          className={`h-11 ${
+                            size === '8+' ? 'sm:min-w-[52px]' : 'sm:min-w-[44px]'
+                          } px-3.5 rounded-full border font-label text-label-lg tabular-nums transition-all duration-300 ${
                             active
                               ? 'border-terracotta bg-terracotta text-on-primary'
                               : 'border-border-subtle bg-surface text-on-surface hover:border-terracotta'
@@ -400,7 +400,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                     })}
                   </div>
                   {selectedParty === '8+' && (
-                    <p className="font-body text-body-sm text-terracotta">
+                    <p className="font-body text-body-sm text-terracotta pt-1">
                       Pour plus de 8 convives, vous pouvez aussi nous appeler directement au{' '}
                       <a href={RESTAURANT_INFO.phoneHref} className="underline tabular-nums">
                         {RESTAURANT_INFO.phoneDisplay}
@@ -411,10 +411,10 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </fieldset>
 
                 {/* Step 2: Date Picker & Time Slots */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pt-gutter-md border-t border-border-subtle">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-6 border-t border-border-subtle">
                   {/* Date Picker */}
                   <div className="md:col-span-5">
-                    <label className="flex flex-col gap-gutter-xs">
+                    <label className="flex flex-col gap-2">
                       <span className="font-label text-label-lg text-on-surface">2. Date</span>
                       <input
                         id="booking-date"
@@ -426,28 +426,28 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                           setErrorMsg(null);
                         }}
                         required
-                        className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums transition-colors duration-300"
+                        className="w-full min-h-[46px] bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-2.5 font-body text-body-md text-on-surface tabular-nums transition-colors duration-300"
                       />
                     </label>
                     {isPastDate && (
-                      <p className="font-body text-body-sm text-error mt-gutter-xs">
+                      <p className="font-body text-body-sm text-error mt-1.5">
                         Veuillez choisir une date future.
                       </p>
                     )}
                     {isClosedDay && (
-                      <p className="font-body text-body-sm text-error mt-gutter-xs">
+                      <p className="font-body text-body-sm text-error mt-1.5">
                         Fermé lundi et mardi.
                       </p>
                     )}
                   </div>
 
                   {/* Time Slot Buttons with one simulated full slot */}
-                  <fieldset className="md:col-span-7 flex flex-col gap-gutter-xs">
-                    <legend className="font-label text-label-lg text-on-surface mb-gutter-xs">
+                  <fieldset className="md:col-span-7 flex flex-col gap-2">
+                    <legend className="font-label text-label-lg text-on-surface mb-1">
                       3. Créneau horaire {isSunday ? '(Déjeuner)' : ''}
                     </legend>
                     <div
-                      className="flex flex-wrap items-center gap-gutter-sm"
+                      className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5"
                       role="radiogroup"
                       aria-label="Créneau horaire"
                     >
@@ -461,7 +461,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                             aria-pressed={active}
                             disabled={isClosedDay || isFull}
                             onClick={() => setSelectedTime(slot)}
-                            className={`px-gutter-md py-gutter-sm rounded-sm border font-label text-label-lg tabular-nums transition-all duration-300 flex items-center gap-1.5 ${
+                            className={`min-h-[46px] px-3.5 py-2.5 rounded-sm border font-label text-label-lg tabular-nums transition-all duration-300 flex items-center justify-center gap-1.5 whitespace-nowrap ${
                               isFull
                                 ? 'border-border-subtle bg-surface-container-low text-on-surface-variant/60 line-through cursor-not-allowed'
                                 : active
@@ -484,13 +484,13 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                 </div>
 
                 {/* Step 3: Guest Details & Special Requests */}
-                <div className="flex flex-col gap-gutter-lg pt-gutter-md border-t border-border-subtle">
+                <div className="flex flex-col gap-5 pt-6 border-t border-border-subtle">
                   <span className="font-label text-label-lg text-on-surface">
                     4. Vos coordonnées
                   </span>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                    <label className="flex flex-col gap-gutter-xs md:col-span-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <label className="flex flex-col gap-1.5 md:col-span-2">
                       <span className="font-label text-label-sm text-on-surface-variant">
                         Nom complet *
                       </span>
@@ -501,11 +501,11 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
                         placeholder="Camille Laurent"
-                        className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
+                        className="w-full min-h-[46px] bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
                       />
                     </label>
 
-                    <label className="flex flex-col gap-gutter-xs">
+                    <label className="flex flex-col gap-1.5">
                       <span className="font-label text-label-sm text-on-surface-variant">
                         Adresse e-mail *
                       </span>
@@ -516,11 +516,11 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                         value={guestEmail}
                         onChange={(e) => setGuestEmail(e.target.value)}
                         placeholder="camille@exemple.fr"
-                        className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
+                        className="w-full min-h-[46px] bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
                       />
                     </label>
 
-                    <label className="flex flex-col gap-gutter-xs">
+                    <label className="flex flex-col gap-1.5">
                       <span className="font-label text-label-sm text-on-surface-variant">
                         Téléphone *
                       </span>
@@ -532,12 +532,12 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                         value={guestPhone}
                         onChange={(e) => setGuestPhone(e.target.value)}
                         placeholder="+33 6 12 34 56 78"
-                        className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
+                        className="w-full min-h-[46px] bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
                       />
                     </label>
                   </div>
 
-                  <label className="flex flex-col gap-gutter-xs">
+                  <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-sm text-on-surface-variant">
                       Demandes particulières (allergies, occasion)
                     </span>
@@ -547,17 +547,17 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
                       value={guestNotes}
                       onChange={(e) => setGuestNotes(e.target.value)}
                       placeholder="Allergie aux fruits à coque, anniversaire, table près de l'âtre…"
-                      className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
+                      className="w-full bg-surface border border-border-subtle focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none rounded-sm px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-300"
                     />
                   </label>
                 </div>
 
                 {/* Error & Submit Button */}
-                <div className="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <div className="flex flex-col gap-3 pt-2">
                   {errorMsg && (
                     <p
                       role="alert"
-                      className="font-body text-body-sm text-error bg-terracotta-soft border border-error/25 rounded-sm px-gutter-md py-gutter-sm"
+                      className="font-body text-body-sm text-error bg-terracotta-soft border border-error/25 rounded-sm px-4 py-3"
                     >
                       {errorMsg}
                     </p>
@@ -565,7 +565,7 @@ export function ReserverPage({ prefillNote = '', onNavigate }: ReserverPageProps
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark"
+                    className="w-full min-h-[50px] inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-8 py-3.5 rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark"
                   >
                     Confirmer la réservation
                   </button>

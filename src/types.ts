@@ -39,14 +39,16 @@ export interface TimelineMilestone {
   description: string;
 }
 
+export type ProducerKind = 'maraicher' | 'pecheur' | 'boulanger';
+
 export interface Producer {
   id: string;
+  kind: ProducerKind;
   role: string;
   name: string;
   location: string;
+  specialty: string;
   description: string;
-  image: string;
-  alt: string;
 }
 
 export interface ReservationRecord {

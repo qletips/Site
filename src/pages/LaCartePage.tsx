@@ -47,15 +47,15 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
   return (
     <main className="flex-1">
       {/* Refined Page Header */}
-      <section className="pt-section-lg pb-section-sm bg-surface">
-        <div className="max-w-[1280px] mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-md">
+      <section className="pt-12 sm:pt-20 pb-8 sm:pb-12 bg-surface">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 text-center flex flex-col items-center gap-3.5 sm:gap-4">
           <span className="font-label text-label-sm text-terracotta">
             Cuisine au feu de bois · Édition Décembre
           </span>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
             Notre Carte de Saison
           </h1>
-          <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
             Notre carte évolue chaque mois au gré des récoltes, de la criée et de nos producteurs
             partenaires.
           </p>
@@ -63,14 +63,14 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
       </section>
 
       {/* Tabs, Dietary Filters, 2-Column Dish Grid & Tasting Menu Callout */}
-      <section className="pb-section-lg bg-surface">
-        <div className="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          {/* Primary Category Tabs */}
-          <div className="border-b border-border-subtle overflow-x-auto">
+      <section className="pb-14 sm:pb-20 bg-surface">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 flex flex-col gap-7 sm:gap-8">
+          {/* Primary Category Tabs (edge-to-edge scroll on mobile) */}
+          <div className="border-b border-border-subtle overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
             <div
               role="tablist"
               aria-label="Catégories de la carte"
-              className="flex items-center justify-start md:justify-center gap-gutter-lg md:gap-gutter-xl min-w-max"
+              className="flex items-center justify-start md:justify-center gap-6 sm:gap-8 min-w-max"
             >
               {MENU_CATEGORIES.map((category, index) => {
                 const isActive = category.id === activeCategoryId;
@@ -84,7 +84,7 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                     aria-controls={`panel-${category.id}`}
                     onClick={() => setActiveCategoryId(category.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`pb-gutter-md border-b-2 font-label text-label-lg transition-all duration-300 whitespace-nowrap shrink-0 ${
+                    className={`py-3 sm:pb-4 border-b-2 font-label text-label-lg transition-all duration-300 whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'border-terracotta text-on-surface'
                         : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -98,9 +98,9 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
           </div>
 
           {/* Secondary Dietary Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-body text-body-sm text-on-surface-variant mr-gutter-xs">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-body text-body-sm text-on-surface-variant mr-1 w-full sm:w-auto">
                 Filtrer par régime :
               </span>
               {DIETARY_FILTERS.map((tag) => {
@@ -111,7 +111,7 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleDietary(tag)}
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm border font-label text-label-sm transition-all duration-300 whitespace-nowrap ${
+                    className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm border font-label text-label-sm transition-all duration-300 whitespace-nowrap ${
                       active
                         ? 'bg-dark-olive border-dark-olive text-on-dark-olive'
                         : 'bg-card border-border-subtle text-on-surface-variant hover:border-dark-olive hover:text-on-surface'
@@ -132,7 +132,7 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                 <button
                   type="button"
                   onClick={() => setSelectedDietary([])}
-                  className="font-body text-body-sm text-terracotta hover:text-terracotta-dark underline underline-offset-2 ml-gutter-xs transition-colors duration-300"
+                  className="font-body text-body-sm text-terracotta hover:text-terracotta-dark underline underline-offset-2 ml-1 transition-colors duration-300 py-1"
                 >
                   Réinitialiser
                 </button>
@@ -151,7 +151,7 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
             aria-labelledby={`tab-${activeCategory.id}`}
           >
             {filteredItems.length === 0 ? (
-              <div className="bg-card border border-border-subtle rounded-sm p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+              <div className="bg-card border border-border-subtle rounded-sm p-8 text-center flex flex-col items-center gap-3">
                 <p className="font-body text-body-md text-on-surface-variant">
                   Aucun plat de cette catégorie ne correspond à tous les filtres sélectionnés.
                 </p>
@@ -164,14 +164,14 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 {filteredItems.map((item) => (
                   <article
                     key={item.id}
-                    className="bg-card border border-border-subtle hover:border-terracotta/50 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-all duration-300"
+                    className="bg-card border border-border-subtle hover:border-terracotta/50 rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-2.5 transition-all duration-300"
                   >
-                    <div className="flex items-start justify-between gap-gutter-md">
-                      <h2 className="font-headline text-headline-sm text-on-surface">
+                    <div className="flex items-start justify-between gap-4">
+                      <h2 className="font-headline text-headline-sm text-on-surface min-w-0">
                         {item.name}
                       </h2>
                       <span className="font-body text-mono-md text-terracotta tabular-nums shrink-0">
@@ -182,9 +182,9 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                       {item.description}
                     </p>
                     {item.tags && item.tags.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-gutter-xs text-label-sm font-label text-dark-olive pt-gutter-xs">
+                      <div className="flex flex-wrap items-center gap-2 text-label-sm font-label text-dark-olive pt-1">
                         {item.tags.map((tag, idx) => (
-                          <span key={tag} className="inline-flex items-center gap-gutter-xs">
+                          <span key={tag} className="inline-flex items-center gap-2">
                             {idx > 0 && (
                               <span className="text-on-surface-variant/50" aria-hidden="true">
                                 ·
@@ -202,8 +202,8 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
           </div>
 
           {/* Highlighted Callout Box: Menu Dégustation en 5 temps — 78€ */}
-          <aside className="mt-gutter-md bg-card border border-border-subtle rounded-sm p-gutter-xl md:p-section-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
-            <div className="flex flex-col gap-gutter-sm max-w-2xl">
+          <aside className="mt-4 bg-card border border-border-subtle rounded-sm p-6 sm:p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+            <div className="flex flex-col gap-3 max-w-2xl">
               <span className="font-label text-label-sm text-terracotta">
                 Expérience du Chef
               </span>
@@ -216,8 +216,8 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-gutter-md shrink-0">
-              <div className="flex flex-col lg:items-end gap-gutter-xs">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-4 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-border-subtle">
+              <div className="flex flex-col lg:items-end gap-1">
                 <span className="font-headline text-headline-md text-on-surface tabular-nums">
                   {TASTING_MENU.price} / personne
                 </span>
@@ -233,7 +233,7 @@ export function LaCartePage({ initialCategory = 'entrees', onNavigate }: LaCarte
                     prefillNote: `${TASTING_MENU.title} (${TASTING_MENU.price} / personne)`,
                   })
                 }
-                className="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-8 py-3.5 rounded-sm transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark whitespace-nowrap"
               >
                 Réserver ce menu
               </button>
