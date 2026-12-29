@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&#39;Histoire — Terroir &amp; Braise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3db9b15e479795e5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F9F7F2',
+        'deep-charcoal': '#1A1A1A',
+        'terracotta': '#C0563B',
+        'terracotta-dark': '#A13F26',
+        'terracotta-soft': '#FFEDE9',
+        'dark-olive': '#3D4A3E',
+        'on-dark-olive': '#F9F7F2',
+        'olive-soft': '#E6F5E4',
+        'surface': '#F9F7F2',
+        'surface-container-low': '#F2F1EC',
+        'surface-container': '#E4E2DD',
+        'surface-container-high': '#C8C6C2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#474744',
+        'outline': '#777773',
+        'outline-variant': '#C8C6C2',
+        'primary': '#A13F26',
+        'on-primary': '#FFFFFF',
+        'secondary': '#3D4A3E',
+        'on-secondary': '#F9F7F2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-terracotta-soft selection:text-deep-charcoal">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Sticky Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo Left -->
+        <a href="../terroir-braise-landing/TerroirEtBraise.html" class="font-headline text-headline-sm text-on-surface tracking-tight shrink-0">
+          <span data-design-text-token="headline-sm">Terroir &amp; Braise</span>
+        </a>
+
+        <!-- Links Center -->
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../terroir-braise-carte/LaCarte.html" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">La Carte</span>
+          </a>
+          <a href="#" aria-current="page" class="font-label text-label-lg text-terracotta-dark border-b-2 border-terracotta py-gutter-xs transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">L&#39;Histoire</span>
+          </a>
+          <a href="../terroir-braise-reserver/Reserver.html" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Réserver</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Primary Terracotta CTA Right + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="../terroir-braise-reserver/Reserver.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span data-design-text-token="label-lg">Réserver une table</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span class="material-symbols-outlined text-body-lg">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Navigation mobile" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../terroir-braise-carte/LaCarte.html" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">La Carte</span>
+        </a>
+        <a href="#" aria-current="page" class="font-label text-label-lg text-terracotta-dark py-gutter-xs">
+          <span data-design-text-token="label-lg">L&#39;Histoire</span>
+        </a>
+        <a href="../terroir-braise-reserver/Reserver.html" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Réserver</span>
+        </a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <a href="../terroir-braise-reserver/Reserver.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Réserver une table</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Banner: Portrait of Chef Working Near Open Flames -->
+      <section class="relative w-full min-h-[540px] lg:min-h-[620px] flex items-end overflow-hidden bg-deep-charcoal">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4uwegFZyHFvteqjaQv8X6KqFBmSiNYNnPEMVxodGXW3gKvs30lPQiEc5L8epG8xDmEdRUeFoGpAkYzOUjwfiVZs1UJk0esFSlHBQJf5J4X61hjyM9QI_8UsNqZiHUntDua-8eCGEJ1vdZyPQW0Es2AXxxuz6nGnSXvmV0nxavINpd4HZTpcnusbjxJNMZjVam69SeB9_EuHoqFUVBIcu3m_i04DUJul_VRCF6lb2BFhds7WYzWPcMxrzCmzU6ONQ" alt="Portrait du chef Julien Moreau travaillant près des flammes du foyer ouvert" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="d108bee1e3553cff===../../images/chef_open_flames_hero.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/40 to-deep-charcoal/25" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[1280px] w-full mx-auto px-page-margin py-section-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-olive-soft">
+            Notre Maison · Chef Julien Moreau
+          </span>
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-dark-olive text-balance max-w-3xl">
+            De la flamme et de la terre
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-dark-olive text-pretty max-w-prose">
+            Né d&#39;une passion pour la cuisson ancestrale sur braise et les liens directs avec les artisans de notre région.
+          </p>
+        </div>
+      </section>
+
+      <!-- Chronological Timeline of the Restaurant's Origins -->
+      <section class="py-section-lg bg-surface">
+        <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+          <!-- Intro Left -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+              Genèse
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Une histoire façonnée par le feu
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Des premières braises allumées dans les vignes jusqu&#39;à l&#39;ouverture de notre âtre au cœur de Lyon.
+            </p>
+          </div>
+
+          <!-- Timeline Right -->
+          <div class="lg:col-span-8 flex flex-col">
+            <!-- Milestone 1 -->
+            <article class="py-gutter-xl border-t border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="sm:col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums">2019</span>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Les premiers dîners dans les vignes
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Après dix ans en brigades étoilées, Julien Moreau quitte les fourneaux classiques pour cuisiner en plein air sur des sarments de vigne en Côte-Rôtie, au plus près des vignerons et des maraîchers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 2 -->
+            <article class="py-gutter-xl border-t border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="sm:col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums">2021</span>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  La construction du foyer sur mesure
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  En collaboration avec un ferronnier et un potier de la Drôme, la maison conçoit un âtre ouvert en pierre réfractaire et grilles ajustables à la main, pensé pour maîtriser chaque intensité de braise.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 3 -->
+            <article class="py-gutter-xl border-t border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="sm:col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums">2023</span>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Ouverture rue des Forges à Lyon
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Terroir &amp; Braise accueille ses premiers convives autour de quarante couverts, avec une cave dédiée aux vins vivants et une carte qui change chaque mois selon les récoltes.
+                </p>
+              </div>
+            </article>
+
+            <!-- Milestone 4 -->
+            <article class="py-gutter-xl border-y border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="sm:col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums">2025</span>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Un réseau de dix-huit artisans partenaires
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Aujourd&#39;hui, chaque assiette réunit le travail de dix-huit fermes, pêcheurs et boulangers indépendants, unis par le respect des saisons et du goût véritable.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Column Grid: Local Partner Producers (Maraîcher, Pêcheur, Boulanger) -->
+      <section class="py-section-lg bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-xl">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+                Nos Artisans Partenaires
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Les mains derrière chaque assiette
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              Sans leurs gestes patients et leurs terres préservées, notre feu resterait muet.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+            <!-- Producer 1: Maraîcher -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMBGhkrGiUyGrlitVKtXrcfj4LTG2SjqWc9du6sQZbgwCVEpIV2cadh1GEAwTEKf1baqCSGK_pv-0472lMlM_pWUkSlv6xVKh7JD0tKQ2zTS3rTf81XG2fKUmoZLd2g_WJn6VTfQtmibHScnJMhGnFpSnnq25bEwqAmDPb164xDgkBWv6zoe_HlvNeozhBYP1KRNc2TMtPisGb0FZIkL9jtf3BHF1H-TZkZWweoVWWhywtHI4plGina3WDyQ" alt="Maraîcher biologique portant une caisse de légumes fraîchement récoltés" class="w-full h-full object-cover" data-stitch-original-src="512b8f6b94793d96===../../images/producer_maraicher.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-terracotta-dark">
+                  Maraîcher · 28 km
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Ferme des Roches Blanches
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Lucie et Thomas Mercier cultivent en agroforesterie plus de quarante variétés anciennes de racines, courges et herbes aromatiques sur les coteaux du Lyonnais.
+                </p>
+              </div>
+            </article>
+
+            <!-- Producer 2: Pêcheur -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLJjEmNHX7oJCh4DYHDNqWYbeQv4OfUyyJKlIHybrUHOwjRtZXwaHAkYEmC-GpQAQsMguNaAnStmMjbXfxHgwX1_oz-qjv8g7hbcXMn3WiY5vk3fPnkcP5tOwxhOfDd870iWqkR2NcyjqfU89V1Fpa7kh0TbxDUUe5IfwpeZNxlVeTTYEtMR1rl_cZ5qNIJLZXCc9yjqJQTP_AnBpp1q18vZDtPPwaQ08c1RnaJ8avkLnh8B8jUOTztg8" alt="Pêcheur artisanal débarquant des poissons de ligne sur glace à l&#39;aube" class="w-full h-full object-cover" data-stitch-original-src="4917e47b4332acc5===../../images/producer_pecheur.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-terracotta-dark">
+                  Pêcheur · Pêche à la ligne
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Armement L&#39;Écume
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  À bord de son ligneur, Yannick Le Goff pratique une pêche sélective à l&#39;hameçon et expédie chaque matin turbots, bars sauvages et Saint-Jacques de plongée.
+                </p>
+              </div>
+            </article>
+
+            <!-- Producer 3: Boulanger -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf7PSn7sZpaY1vsOcIU4buMEHk_SacDRUeZLrS5dJXb-qMd2ZoumVFTs-_WVO3d7tTZ1puCH333xt7fBm9PDv_GhtSPH2r1Hfi5kpobe2JKRO6mQiHiBAj8juEvv0OtsXuuzPP_TCD5yN6zXVU6ctW4sJn6pbnqxp3XSOs7AKx-9s4t4rH2Zi6Lp0_kh2VnO09pCb_DQ2p7QulykFbiM2DGvc-owo1W3ODh3VuURiwnoBM1DXQPcJg5SzjvQ" alt="Boulanger artisanal sortant des pains au levain d&#39;un four à bois" class="w-full h-full object-cover" data-stitch-original-src="d3d33973db7a07da===../../images/producer_boulanger.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-terracotta-dark">
+                  Boulanger · 4 km
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                  Fournil du Levain Vif
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Antoine et Claire Vasseur pétrissent des farines paysannes moulues sur pierre et cuisent au bois de hêtre nos tourtes de seigle et pains de campagne au levain naturel.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Call-to-Action Banner -->
+      <section class="py-section-lg bg-dark-olive text-on-dark-olive">
+        <div class="max-w-[820px] mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-olive-soft">
+            À Table
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-dark-olive text-balance">
+            Venez partager la chaleur du foyer
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-dark-olive/90 max-w-prose text-pretty">
+            Nous vous accueillons du mercredi au dimanche pour le déjeuner et le dîner autour de notre cuisine à la braise.
+          </p>
+          <div class="pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="../terroir-braise-reserver/Reserver.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark-olive">
+              <span data-design-text-token="label-lg">Réserver une table</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Footer (Shell Parity) -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <!-- Brand & Address -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Terroir &amp; Braise
+            </h2>
+            <address class="not-italic font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm">18 Rue des Forges</span>
+              <span data-design-text-token="body-sm">69002 Lyon, France</span>
+              <a href="tel:+33478421980" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change mt-gutter-xs">
+                <span data-design-text-token="body-sm">+33 4 78 42 19 80</span>
+              </a>
+              <a href="mailto:bonjour@terroiretbraise.fr" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="body-sm">bonjour@terroiretbraise.fr</span>
+              </a>
+            </address>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Horaires d&#39;ouverture
+            </h3>
+            <dl class="font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <div class="flex flex-col">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Mercredi – Samedi</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 14h30 · 19h00 – 22h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Dimanche</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 15h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface-variant" data-design-text-token="body-sm">Fermé lundi et mardi</dt>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Lettre de la maison
+            </h3>
+            <form id="newsletter-form" class="flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Adresse e-mail</span>
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <input id="newsletter-email" type="email" required placeholder="vous@exemple.fr" aria-describedby="input-field-text-1-hint" class="flex-1 bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark shrink-0">
+                    <span data-design-text-token="label-lg">S&#39;inscrire</span>
+                  </button>
+                </div>
+                <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Nouveaux menus de saison et dîners autour du feu.
+                </span>
+              </label>
+              <p id="newsletter-feedback" hidden role="status" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Copyright & Social Icons -->
+        <div class="pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Terroir &amp; Braise. Tous droits réservés.
+          </p>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#localisation" aria-label="Plan d&#39;accès" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('newsletter-form');
+      var emailInput = document.getElementById('newsletter-email');
+      var feedback = document.getElementById('newsletter-feedback');
+      if (form && emailInput && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          if (email) {
+            feedback.textContent = 'Merci ! Votre inscription pour ' + email + ' est bien enregistrée.';
+            feedback.removeAttribute('hidden');
+            emailInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

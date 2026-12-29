@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver une table — Terroir &amp; Braise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3db9b15e479795e5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F9F7F2',
+        'deep-charcoal': '#1A1A1A',
+        'terracotta': '#C0563B',
+        'terracotta-dark': '#A13F26',
+        'terracotta-soft': '#FFEDE9',
+        'dark-olive': '#3D4A3E',
+        'on-dark-olive': '#F9F7F2',
+        'olive-soft': '#E6F5E4',
+        'surface': '#F9F7F2',
+        'surface-container-low': '#F2F1EC',
+        'surface-container': '#E4E2DD',
+        'surface-container-high': '#C8C6C2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#474744',
+        'outline': '#777773',
+        'outline-variant': '#C8C6C2',
+        'primary': '#A13F26',
+        'on-primary': '#FFFFFF',
+        'secondary': '#3D4A3E',
+        'on-secondary': '#F9F7F2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-terracotta-soft selection:text-deep-charcoal">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Distraction-Free Contextual Header -->
+    <header class="bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../terroir-braise-landing/TerroirEtBraise.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Retour</span>
+        </a>
+
+        <a href="../terroir-braise-landing/TerroirEtBraise.html" class="font-headline text-headline-sm text-on-surface tracking-tight text-center">
+          <span data-design-text-token="headline-sm">Terroir &amp; Braise</span>
+        </a>
+
+        <a href="../terroir-braise-carte/LaCarte.html" class="font-label text-label-lg text-on-surface-variant hover:text-terracotta-dark transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="label-lg">La Carte</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-sm md:py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+
+        <!-- Left Column: Atmospheric Photo & Key Info -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-xl">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDEsTN-gDJ-FydlIPFStRZchXKMblSdwZIHWw5HttuYUwvw6-646x79kVuigs1FK2xDNwX2QurfE2XPl5W8on6bw_I_oo53BU2yf_v-28NSfzFiDXV2r3y3G_zgfu3JONnR8ijUCOK64eJ86WieRJHXxQWy8iZUFuByKhJDaFg_v2d8s-gFQnjsjkolXeOdG_suLFmopW2y2dZMejXCNMWe7TqnBUS52w9jMEVvQIcnwIpGFGpUDzg52LPfpbsnusAhQ" alt="Salle du restaurant Terroir &amp; Braise éclairée à la bougie" class="w-full h-full object-cover" data-stitch-original-src="0d52da5fe67ff87c===../../images/dining_room_candlelight.jpg">
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+                18 Rue des Forges · Lyon
+              </span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Réserver votre table
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Installez-vous face à l&#39;âtre pour le déjeuner ou le dîner. Les réservations ouvrent trente jours à l&#39;avance.
+              </p>
+            </div>
+
+            <div class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+              <!-- Opening Hours -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-body-lg text-terracotta-dark mt-0.5" aria-hidden="true">schedule</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Horaires d&#39;ouverture
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums text-balance">
+                    Mercredi – Samedi : 12h00 – 14h30 · 19h00 – 22h30
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums text-balance">
+                    Dimanche : 12h00 – 15h30 · Fermé lundi et mardi
+                  </p>
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-body-lg text-terracotta-dark mt-0.5" aria-hidden="true">call</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Téléphone
+                  </h2>
+                  <a href="tel:+33478421980" class="font-mono text-mono-md text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change tabular-nums">
+                    <span data-design-text-token="mono-md">+33 4 78 42 19 80</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Private Dining Notice -->
+              <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-body-lg text-secondary mt-0.5" aria-hidden="true">wine_bar</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                    Salon privé &amp; grandes tables
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Pour les groupes de plus de 8 convives ou la privatisation de notre salon attenant au foyer, merci de nous joindre par téléphone.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Sleek White Booking Card -->
+        <section aria-label="Formulaire de réservation" class="lg:col-span-7">
+          <div class="bg-on-primary border border-outline-variant rounded-md p-gutter-xl md:p-section-sm">
+            <form id="reservation-form" class="flex flex-col gap-gutter-xl">
+
+              <!-- Step 1: Party Size Selector (Pill buttons 1 to 8+) -->
+              <fieldset class="flex flex-col gap-gutter-sm">
+                <legend data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface mb-gutter-xs">
+                  1. Nombre de convives
+                </legend>
+                <div id="party-size-group" class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Nombre de convives">
+                  <button type="button" data-party="1" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">1</span>
+                  </button>
+                  <button type="button" data-party="2" aria-pressed="true" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-terracotta bg-terracotta text-on-primary font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">2</span>
+                  </button>
+                  <button type="button" data-party="3" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">3</span>
+                  </button>
+                  <button type="button" data-party="4" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">4</span>
+                  </button>
+                  <button type="button" data-party="5" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">5</span>
+                  </button>
+                  <button type="button" data-party="6" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">6</span>
+                  </button>
+                  <button type="button" data-party="7" aria-pressed="false" class="party-pill h-10 min-w-[44px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">7</span>
+                  </button>
+                  <button type="button" data-party="8+" aria-pressed="false" class="party-pill h-10 min-w-[48px] px-gutter-md rounded-full border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="mono-md">8+</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- Step 2: Date Picker & Time Slots -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+                <!-- Date Picker -->
+                <div class="md:col-span-5">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">2. Date</span>
+                    <input id="booking-date" type="date" value="2026-12-30" required class="w-full bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums">
+                  </label>
+                </div>
+
+                <!-- Time Slot Buttons -->
+                <fieldset class="md:col-span-7 flex flex-col gap-gutter-xs">
+                  <legend data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface mb-gutter-xs">
+                    3. Créneau horaire
+                  </legend>
+                  <div id="time-slot-group" class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Créneau horaire">
+                    <button type="button" data-time="19:00" aria-pressed="false" class="time-slot px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="mono-md">19:00</span>
+                    </button>
+                    <button type="button" data-time="19:30" aria-pressed="false" class="time-slot px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="mono-md">19:30</span>
+                    </button>
+                    <button type="button" data-time="20:00" aria-pressed="true" class="time-slot px-gutter-md py-gutter-sm rounded-sm border border-terracotta bg-terracotta text-on-primary font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="mono-md">20:00</span>
+                    </button>
+                    <button type="button" data-time="20:30" aria-pressed="false" class="time-slot px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="mono-md">20:30</span>
+                    </button>
+                    <button type="button" data-time="21:00" aria-pressed="false" class="time-slot px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-terracotta-dark font-mono text-mono-md tabular-nums transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="mono-md">21:00</span>
+                    </button>
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- Step 3: Guest Details & Special Requests -->
+              <div class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  4. Vos coordonnées
+                </span>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <!-- Name -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs md:col-span-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Nom complet</span>
+                    <input id="guest-name" type="text" required placeholder="Camille Laurent" class="w-full bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  </label>
+
+                  <!-- Email -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Adresse e-mail</span>
+                    <input id="guest-email" type="email" required placeholder="camille@exemple.fr" class="w-full bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  </label>
+
+                  <!-- Phone -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Téléphone</span>
+                    <input id="guest-phone" type="tel" required inputmode="tel" placeholder="+33 6 12 34 56 78" class="w-full bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  </label>
+                </div>
+
+                <!-- Special Requests -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">
+                    Demandes particulières (allergies, occasion)
+                  </span>
+                  <textarea id="guest-notes" rows="3" placeholder="Allergie aux fruits à coque, anniversaire, table près de l&#39;âtre…" class="w-full bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant"></textarea>
+                </label>
+              </div>
+
+              <!-- Full-Width Terracotta Submit Button -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+                  <span data-design-text-token="label-lg">Confirmer la réservation</span>
+                </button>
+
+                <div id="booking-confirmation" hidden role="status" class="bg-olive-soft border border-secondary/30 rounded-sm p-gutter-md flex items-start gap-gutter-sm text-dark-olive">
+                  <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">check_circle</span>
+                  <p id="booking-confirmation-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-olive"></p>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var selectedParty = '2';
+      var selectedTime = '20:00';
+
+      var partyPills = document.querySelectorAll('.party-pill');
+      partyPills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedParty = btn.getAttribute('data-party');
+          partyPills.forEach(function (p) {
+            var active = p === btn;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              p.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface');
+              p.classList.add('border-terracotta', 'bg-terracotta', 'text-on-primary');
+            } else {
+              p.classList.remove('border-terracotta', 'bg-terracotta', 'text-on-primary');
+              p.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface');
+            }
+          });
+        });
+      });
+
+      var timeSlots = document.querySelectorAll('.time-slot');
+      timeSlots.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTime = btn.getAttribute('data-time');
+          timeSlots.forEach(function (t) {
+            var active = t === btn;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              t.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface');
+              t.classList.add('border-terracotta', 'bg-terracotta', 'text-on-primary');
+            } else {
+              t.classList.remove('border-terracotta', 'bg-terracotta', 'text-on-primary');
+              t.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface');
+            }
+          });
+        });
+      });
+
+      var form = document.getElementById('reservation-form');
+      var confirmBox = document.getElementById('booking-confirmation');
+      var confirmText = document.getElementById('booking-confirmation-text');
+      if (form && confirmBox && confirmText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('guest-name').value.trim() || 'Cher hôte';
+          var date = document.getElementById('booking-date').value;
+          confirmText.textContent =
+            'Merci ' + name + '. Votre demande de table pour ' + selectedParty + ' convive(s) le ' + date + ' à ' + selectedTime + ' est bien enregistrée. Un e-mail de confirmation vient de vous être envoyé.';
+          confirmBox.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Carte — Terroir &amp; Braise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3db9b15e479795e5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F9F7F2',
+        'deep-charcoal': '#1A1A1A',
+        'terracotta': '#C0563B',
+        'terracotta-dark': '#A13F26',
+        'terracotta-soft': '#FFEDE9',
+        'dark-olive': '#3D4A3E',
+        'on-dark-olive': '#F9F7F2',
+        'olive-soft': '#E6F5E4',
+        'surface': '#F9F7F2',
+        'surface-container-low': '#F2F1EC',
+        'surface-container': '#E4E2DD',
+        'surface-container-high': '#C8C6C2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#474744',
+        'outline': '#777773',
+        'outline-variant': '#C8C6C2',
+        'primary': '#A13F26',
+        'on-primary': '#FFFFFF',
+        'secondary': '#3D4A3E',
+        'on-secondary': '#F9F7F2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-terracotta-soft selection:text-deep-charcoal">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Sticky Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo Left -->
+        <a href="../terroir-braise-landing/TerroirEtBraise.html" class="font-headline text-headline-sm text-on-surface tracking-tight shrink-0">
+          <span data-design-text-token="headline-sm">Terroir &amp; Braise</span>
+        </a>
+
+        <!-- Links Center -->
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#" aria-current="page" class="font-label text-label-lg text-terracotta-dark border-b-2 border-terracotta py-gutter-xs transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">La Carte</span>
+          </a>
+          <a href="../terroir-braise-landing/TerroirEtBraise.html#histoire" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">L&#39;Histoire</span>
+          </a>
+          <a href="#reserver" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Réserver</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Primary Terracotta CTA Right + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span data-design-text-token="label-lg">Réserver une table</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span class="material-symbols-outlined text-body-lg">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Navigation mobile" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="#" aria-current="page" class="font-label text-label-lg text-terracotta-dark py-gutter-xs">
+          <span data-design-text-token="label-lg">La Carte</span>
+        </a>
+        <a href="../terroir-braise-landing/TerroirEtBraise.html#histoire" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">L&#39;Histoire</span>
+        </a>
+        <a href="#reserver" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Réserver</span>
+        </a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Réserver une table</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Refined Page Header -->
+      <section class="pt-section-lg pb-section-sm bg-surface">
+        <div class="max-w-[1280px] mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+            Cuisine au feu de bois · Édition Décembre
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Notre Carte de Saison
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Notre carte évolue chaque mois au gré des récoltes, de la criée et de nos producteurs partenaires.
+          </p>
+        </div>
+      </section>
+
+      <!-- Horizontal Category Tabs + Two-Column Menu Layout -->
+      <section class="pb-section-lg bg-surface">
+        <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+
+          <!-- Horizontal Category Tabs -->
+          <div class="border-b border-outline-variant overflow-x-auto">
+            <div role="tablist" aria-label="Catégories de la carte" class="flex items-center justify-start md:justify-center gap-gutter-lg md:gap-gutter-xl min-w-max">
+              <button id="tab-entrees" role="tab" type="button" aria-selected="true" aria-controls="panel-entrees" data-tab-target="panel-entrees" class="menu-tab pb-gutter-md border-b-2 border-terracotta font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Entrées</span>
+              </button>
+              <button id="tab-plats" role="tab" type="button" aria-selected="false" aria-controls="panel-plats" data-tab-target="panel-plats" class="menu-tab pb-gutter-md border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Plats à la braise</span>
+              </button>
+              <button id="tab-accompagnements" role="tab" type="button" aria-selected="false" aria-controls="panel-accompagnements" data-tab-target="panel-accompagnements" class="menu-tab pb-gutter-md border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Accompagnements</span>
+              </button>
+              <button id="tab-desserts" role="tab" type="button" aria-selected="false" aria-controls="panel-desserts" data-tab-target="panel-desserts" class="menu-tab pb-gutter-md border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Desserts</span>
+              </button>
+              <button id="tab-vins" role="tab" type="button" aria-selected="false" aria-controls="panel-vins" data-tab-target="panel-vins" class="menu-tab pb-gutter-md border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Vins &amp; Cocktails</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Entrées (Active by default) -->
+          <div id="panel-entrees" role="tabpanel" aria-labelledby="tab-entrees" class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-x-section-sm gap-y-gutter-xl">
+            <!-- Item 1 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Poireaux crayons brûlés à la flamme
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  16 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Vinaigrette tiède aux noisettes du Piémont, livèche fraîche et œuf parfait fermier.
+              </p>
+            </article>
+
+            <!-- Item 2 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Saint-Jacques de plongée snackées
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  24 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Mousseline de topinambour rôti sous la cendre, lard de Colonnata et huile de sapin.
+              </p>
+            </article>
+
+            <!-- Item 3 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Betterave confite au sel
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  15 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Crème fraîche fumée au foin, graines de moutarde fermentées et oxalis pourpre.
+              </p>
+            </article>
+
+            <!-- Item 4 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Tartare de chevreuil au couteau
+                  </h2>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  22 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Condiment genièvre et airelles, jaune d&#39;œuf confit et pain de seigle grillé sur braise.
+              </p>
+            </article>
+
+            <!-- Item 5 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Velouté de courge butternut rôtie
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  14 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Châtaignes d&#39;Ardèche émiettées, huile de courge torréfiée et croûtons au levain.
+              </p>
+            </article>
+
+            <!-- Item 6 -->
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Maquereau de ligne mariné &amp; flambé
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  18 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Pickles de fenouil sauvage, radis noir croquant et bouillon dashi aux algues bretonnes.
+              </p>
+            </article>
+          </div>
+
+          <!-- Panel 2: Plats à la braise -->
+          <div id="panel-plats" role="tabpanel" aria-labelledby="tab-plats" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-x-section-sm gap-y-gutter-xl">
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Côte de bœuf maturée 45 jours
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  42 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Bœuf charolais saisi sur braise de chêne, carottes fanes rôties et beurre fumé aux herbes.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Turbot sauvage à la flamme
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  38 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Pavé rôti sur l&#39;arête, poireaux brûlés, beurre blanc au citron confit et criste marine.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Céleri-rave entier en croûte de cendre
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  27 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Jus réduit aux truffes noires du Tricastin, chanterelles poêlées et émulsion comté.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Suprême de pintade fermière au sarment
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  32 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Peau croustillante laquée au jus de rôti, panais glacés et ail noir fermenté.
+              </p>
+            </article>
+          </div>
+
+          <!-- Panel 3: Accompagnements -->
+          <div id="panel-accompagnements" role="tabpanel" aria-labelledby="tab-accompagnements" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-x-section-sm gap-y-gutter-xl">
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Pommes grenailles écrasées au feu
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Sans gluten
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  9 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Beurre demi-sel fumé, romarin frais et fleur de sel de Guérande.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Chou pointu grillé au miso blanc
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  10 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Graines de sésame torréfiées, échalotes croustillantes et zeste de yuzu.
+              </p>
+            </article>
+          </div>
+
+          <!-- Panel 4: Desserts -->
+          <div id="panel-desserts" role="tabpanel" aria-labelledby="tab-desserts" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-x-section-sm gap-y-gutter-xl">
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Poire confite sous la cendre
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  16 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Miel de châtaignier, crumble de sarrasin torréfié et crème montée à la vanille fumée.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Tartelette chocolat noir &amp; blé noir
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-olive-soft text-dark-olive px-gutter-sm py-0.5 rounded-sm">
+                    Végétarien
+                  </span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  15 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Ganache grand cru 70 %, caramel au beurre fumé et glace au lait ribot.
+              </p>
+            </article>
+          </div>
+
+          <!-- Panel 5: Vins & Cocktails -->
+          <div id="panel-vins" role="tabpanel" aria-labelledby="tab-vins" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-x-section-sm gap-y-gutter-xl">
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Côte-Rôtie « Les Grandes Places »
+                  </h2>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  18 € / 92 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Syrah de schistes en biodynamie, notes de poivre noir, violette et fumée fine.
+              </p>
+            </article>
+
+            <article class="pb-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Old Fashioned à la braise de chêne
+                  </h2>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                  16 €
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Rye whisky infusé au romarin grillé, sirop d&#39;érable fumé et bitters d&#39;agrumes.
+              </p>
+            </article>
+          </div>
+
+          <!-- Highlighted Callout Box: Menu Dégustation en 5 temps -->
+          <aside class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl md:p-section-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+                Expérience du Chef
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Menu Dégustation en 5 temps
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Une traversée complète des récoltes du moment, pensée par Julien Moreau autour du foyer ouvert. Servi pour l&#39;ensemble de la table au dîner.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-gutter-md shrink-0">
+              <div class="flex flex-col lg:items-end gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                  95 € / personne
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Accord mets &amp; vins vivants · + 55 €
+                </span>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+                <span data-design-text-token="label-lg">Réserver ce menu</span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Footer (Shell Parity) -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant py-section-lg">
+      <div id="reserver" class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <!-- Brand & Address -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Terroir &amp; Braise
+            </h2>
+            <address class="not-italic font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm">18 Rue des Forges</span>
+              <span data-design-text-token="body-sm">69002 Lyon, France</span>
+              <a href="tel:+33478421980" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change mt-gutter-xs">
+                <span data-design-text-token="body-sm">+33 4 78 42 19 80</span>
+              </a>
+              <a href="mailto:bonjour@terroiretbraise.fr" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="body-sm">bonjour@terroiretbraise.fr</span>
+              </a>
+            </address>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Horaires d&#39;ouverture
+            </h3>
+            <dl class="font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <div class="flex flex-col">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Mercredi – Samedi</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 14h30 · 19h00 – 22h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Dimanche</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 15h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface-variant" data-design-text-token="body-sm">Fermé lundi et mardi</dt>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Lettre de la maison
+            </h3>
+            <form id="newsletter-form" class="flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Adresse e-mail</span>
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <input id="newsletter-email" type="email" required placeholder="vous@exemple.fr" aria-describedby="input-field-text-1-hint" class="flex-1 bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark shrink-0">
+                    <span data-design-text-token="label-lg">S&#39;inscrire</span>
+                  </button>
+                </div>
+                <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Nouveaux menus de saison et dîners autour du feu.
+                </span>
+              </label>
+              <p id="newsletter-feedback" hidden role="status" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Copyright & Social Icons -->
+        <div class="pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Terroir &amp; Braise. Tous droits réservés.
+          </p>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#localisation" aria-label="Plan d&#39;accès" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var tabs = document.querySelectorAll('.menu-tab');
+      var panels = document.querySelectorAll('.menu-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.remove('border-transparent', 'text-on-surface-variant');
+              t.classList.add('border-terracotta', 'text-on-surface');
+            } else {
+              t.classList.remove('border-terracotta', 'text-on-surface');
+              t.classList.add('border-transparent', 'text-on-surface-variant');
+            }
+          });
+          panels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      var form = document.getElementById('newsletter-form');
+      var emailInput = document.getElementById('newsletter-email');
+      var feedback = document.getElementById('newsletter-feedback');
+      if (form && emailInput && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          if (email) {
+            feedback.textContent = 'Merci ! Votre inscription pour ' + email + ' est bien enregistrée.';
+            feedback.removeAttribute('hidden');
+            emailInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terroir &amp; Braise — Cuisine au feu de bois</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3db9b15e479795e5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F9F7F2',
+        'deep-charcoal': '#1A1A1A',
+        'terracotta': '#C0563B',
+        'terracotta-dark': '#A13F26',
+        'terracotta-soft': '#FFEDE9',
+        'dark-olive': '#3D4A3E',
+        'on-dark-olive': '#F9F7F2',
+        'olive-soft': '#E6F5E4',
+        'surface': '#F9F7F2',
+        'surface-container-low': '#F2F1EC',
+        'surface-container': '#E4E2DD',
+        'surface-container-high': '#C8C6C2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#474744',
+        'outline': '#777773',
+        'outline-variant': '#C8C6C2',
+        'primary': '#A13F26',
+        'on-primary': '#FFFFFF',
+        'secondary': '#3D4A3E',
+        'on-secondary': '#F9F7F2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-terracotta-soft selection:text-deep-charcoal">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo Left -->
+        <a href="#" class="font-headline text-headline-sm text-on-surface tracking-tight shrink-0">
+          <span data-design-text-token="headline-sm">Terroir &amp; Braise</span>
+        </a>
+
+        <!-- Links Center -->
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#carte" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">La Carte</span>
+          </a>
+          <a href="#histoire" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">L&#39;Histoire</span>
+          </a>
+          <a href="#reserver" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Réserver</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Primary Terracotta CTA Right + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span data-design-text-token="label-lg">Réserver une table</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark">
+            <span class="material-symbols-outlined text-body-lg">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Navigation mobile" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="#carte" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">La Carte</span>
+        </a>
+        <a href="#histoire" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">L&#39;Histoire</span>
+        </a>
+        <a href="#reserver" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Réserver</span>
+        </a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface py-gutter-xs">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Réserver une table</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Full-Width Hero Section -->
+      <section class="relative w-full min-h-[620px] lg:min-h-[700px] flex items-center justify-center overflow-hidden bg-deep-charcoal">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7h0AjdERNpwGxuJSKtTY8gKmhrwSIdtWAP67hwg5g1ng66xdY0FxLGmd0BiYlAb-Sr5QPiX5nRsJSjmXgtHCiSsrWtqDy1MAGjKtOkQP0XuoGwiD3IzPG2oKuNoIAm8PvV0NOLiAZ6dX33SnZ-FobTK9QPKH80akeqi97Ld6AqCKzyyIlonhNSh8zO501cFkWA3x9VYmWH8VRa7Odv4aI5X_qSt0NATbFh85K5QnzD-b-WBNEqbZ6_d9K1jB9QA" alt="Plats gastronomiques cuits au feu de bois servis sur une table en chêne rustique" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="52ac884d594b013d===../../images/hero_woodfired_table.jpg">
+        <div class="absolute inset-0 bg-deep-charcoal/55" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[900px] mx-auto px-page-margin py-section-lg text-center flex flex-col items-center gap-gutter-lg">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-dark-olive text-balance">
+            Le goût brut, élevé à la braise
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-dark-olive text-pretty max-w-prose">
+            Une cuisine contemporaine de la terre à l&#39;assiette, portée par la flamme de chêne et les récoltes vivantes de nos producteurs locaux.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <a href="#carte" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-secondary hover:bg-deep-charcoal text-on-secondary border border-on-dark-olive/30 font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark-olive">
+              <span data-design-text-token="label-lg">Découvrir la carte</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#reserver" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark-olive">
+              <span data-design-text-token="label-lg">Réserver</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Section: Chef's Philosophy & Local Sourcing -->
+      <section id="histoire" class="py-section-lg bg-surface">
+        <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-center">
+          <!-- Image Left -->
+          <div class="lg:col-span-6">
+            <div class="aspect-[3/4] max-h-[600px] w-full overflow-hidden rounded-sm bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALVy3cjjwCNHQ3CE5ydsfjOa96dk8yU6Qsc-8diV30HdgCS5zh2mIdC2g9BMJqpNUYFiYdD8aAnOV06F4_s0NE7VNRRuV_i9q8bOU9CNpqxH0knFUehkMrH4-R8Wqt_BMH1zHpoBP63GzD0Lwe3EjG62_0b2MeAgZbo2AwZEcAmsA-rFXSkaJm5pzVFC7OCDcXQky5thD8oDm0qALozIgsk8vMbXBWiRwnC7SAn-FRHrat7dceXnzaEagfDEFtIA" alt="Le chef Julien Moreau devant le foyer à bois entouré de légumes frais du terroir" class="w-full h-full object-cover" data-stitch-original-src="8fab50c1ef449f8a===../../images/chef_hearth_sourcing.jpg">
+            </div>
+          </div>
+
+          <!-- Text Right -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+              Philosophie &amp; Terroir
+            </span>
+
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Le feu vivant comme premier assaisonnement
+            </h2>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Chez Terroir &amp; Braise, la carte s&#39;écrit chaque matin au rythme des arrivages. Le chef Julien Moreau travaille exclusivement avec des maraîchers, éleveurs et pêcheurs situés à moins de soixante kilomètres de notre table.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Dans notre âtre ouvert, le bois de chêne et les sarments de vigne sculptent les saveurs : saisie franche sur la flamme, cuisson lente sous la cendre ou fumage à froid. Chaque geste cherche la justesse du produit brut, sans artifice.
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant grid grid-cols-2 gap-gutter-lg max-w-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">100 %</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Producteurs locaux en circuit court</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Chêne &amp; Vigne</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cuisson exclusive au feu de bois</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Dishes Grid (3 Dishes) -->
+      <section id="carte" class="py-section-lg bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-xl">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-terracotta-dark">
+                La Carte du Moment
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Trois signatures de la braise
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              Sélection de saison servie midi et soir, accompagnée de nos pains au levain cuits sur pierre.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+            <!-- Dish 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI3QtNSSKOgbbwElWvrkFQJM1ACvPvAAD-fLG8iRJxGQJl3diFn3oWfllRj0xqpAKVk90SJHsqCG2hIQpuDob8MSHSdbycln9Ek0Aj6YF5axHckwcxVf4iEzDW9X88qsHdSwiwzi3jD4EiVZ9M07AUWvZjtleKWVjXUYvWrNfSPtVLKlDQWYOJwJnSSmFJXVVe9vOnn2kIcZDO-LW0Co3aGSPhKqjEVBCkYX-tLik-a6J4yWWwPjDGZv0" alt="Côte de bœuf maturée saisie sur braise de chêne avec carottes fanes" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-image-hover ease-image-hover" data-stitch-original-src="1b222662c98ea09e===../../images/dish_cote_boeuf.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Côte de bœuf maturée
+                  </h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                    42 €
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Bœuf charolais affiné 45 jours, saisi sur braise de chêne, carottes fanes rôties et beurre fumé aux herbes du jardin.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dish 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz0pyXFfbXRVHK-Tl0qxLzm66l247JRYaRzk-GTO36vtwOaYLSZOUd7Jm1cNleJma1IY5YfzENTIsC91Xo5U5la8Y3KNpmfiWDDHt2e26p1zlTUrRFiJMdSRtozLcwWywYbLYaQiy5QhGjqHnKcfbk3b0elKa3qci2-UGMr5RAPq5kGcK00EkpSp4f4IBnueiS256D2rDx-DWF4BIqrKg4xifnqSfNUy3V-X-f-kJLFuXHhbSS69gAzoAoPS4" alt="Turbot sauvage rôti sur l&#39;arête avec poireaux brûlés et beurre blanc" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-image-hover ease-image-hover" data-stitch-original-src="277a8f10c3b6ed8a===../../images/dish_turbot_braise.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Turbot sauvage à la flamme
+                  </h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                    38 €
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Pavé rôti sur l&#39;arête, poireaux crayons brûlés à la flamme vive, beurre blanc au citron confit et criste marine.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dish 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-sm overflow-hidden flex flex-col h-full border border-outline-variant">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW_yM_6qU0016gn8czU7qrFv5AjujuPmSr4HcONLC0AzRqj8EXg2y61bKbAXjD_1WJwxEfK4yAQjo5iffLKVCF-_tWhF_ig3643T8KB2s9JccXsS2ttInT0Oi5WetFE6YuyScx1LL2DBGp25NDgB3eNOAvXleXm7uGoF8oHUob03bhITr9HlMkqfjxS2C6ey1f349tXVmIv-Y5bPnPgLMXp3dhnxHtxbn7i7H3pkyZwha8gPx8X5GZKpAt" alt="Poire du verger confite sous la cendre avec crumble de sarrasin et miel de châtaignier" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-image-hover ease-image-hover" data-stitch-original-src="96508b36cb0850e1===../../images/dish_poire_fumee.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                    Poire confite sous la cendre
+                  </h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta-dark tabular-nums shrink-0">
+                    16 €
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Poire du verger glacée au miel de châtaignier, crumble de sarrasin torréfié et crème montée à la vanille fumée.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Food Critic Quote Block on Soft Dark Olive Background -->
+      <section class="py-section-lg bg-dark-olive text-on-dark-olive">
+        <div class="max-w-[860px] mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <span class="material-symbols-outlined text-headline-lg text-on-dark-olive/70" aria-hidden="true">format_quote</span>
+          <blockquote data-design-text-token="headline-md" class="font-headline text-headline-md md:text-headline-lg font-medium italic text-on-dark-olive text-balance">
+            « Une maîtrise rare du feu vivant. Chaque assiette chez Terroir &amp; Braise révèle la vérité du produit brut avec une élégance bouleversante. »
+          </blockquote>
+          <cite class="not-italic font-label text-label-sm uppercase tracking-widest text-olive-soft">
+            <span data-design-text-token="label-sm">Claire Delacroix — Chronique Gastronomique</span>
+          </cite>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Footer with Opening Hours, Address, Newsletter Signup & Social Icons -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant py-section-lg">
+      <div id="reserver" class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <!-- Brand & Address -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Terroir &amp; Braise
+            </h2>
+            <address class="not-italic font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm">18 Rue des Forges</span>
+              <span data-design-text-token="body-sm">69002 Lyon, France</span>
+              <a href="tel:+33478421980" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change mt-gutter-xs">
+                <span data-design-text-token="body-sm">+33 4 78 42 19 80</span>
+              </a>
+              <a href="mailto:bonjour@terroiretbraise.fr" class="hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="body-sm">bonjour@terroiretbraise.fr</span>
+              </a>
+            </address>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Horaires d&#39;ouverture
+            </h3>
+            <dl class="font-body text-body-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <div class="flex flex-col">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Mercredi – Samedi</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 14h30 · 19h00 – 22h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface" data-design-text-token="body-sm">Dimanche</dt>
+                <dd data-design-text-token="body-sm" class="tabular-nums">12h00 – 15h30</dd>
+              </div>
+              <div class="flex flex-col mt-gutter-xs">
+                <dt class="text-on-surface-variant" data-design-text-token="body-sm">Fermé lundi et mardi</dt>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-on-surface">
+              Lettre de la maison
+            </h3>
+            <form id="newsletter-form" class="flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Adresse e-mail</span>
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <input id="newsletter-email" type="email" required placeholder="vous@exemple.fr" aria-describedby="input-field-text-1-hint" class="flex-1 bg-surface border border-outline-variant focus:border-terracotta-dark focus:ring-1 focus:ring-terracotta-dark rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-dark text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-dark shrink-0">
+                    <span data-design-text-token="label-lg">S&#39;inscrire</span>
+                  </button>
+                </div>
+                <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Nouveaux menus de saison et dîners autour du feu.
+                </span>
+              </label>
+              <p id="newsletter-feedback" hidden role="status" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary font-medium"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Copyright & Social Icons -->
+        <div class="pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Terroir &amp; Braise. Tous droits réservés.
+          </p>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#localisation" aria-label="Plan d&#39;accès" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:border-terracotta-dark hover:text-terracotta-dark transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('newsletter-form');
+      var emailInput = document.getElementById('newsletter-email');
+      var feedback = document.getElementById('newsletter-feedback');
+      if (form && emailInput && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          if (email) {
+            feedback.textContent = 'Merci ! Votre inscription pour ' + email + ' est bien enregistrée.';
+            feedback.removeAttribute('hidden');
+            emailInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

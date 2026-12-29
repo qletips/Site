@@ -1,0 +1,6 @@
+{
+  "name": "Terroir & Braise",
+  "description": "Restaurant contemporain de cuisine au feu de bois à Lyon — carte de saison, histoire de la maison et réservation de table.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
